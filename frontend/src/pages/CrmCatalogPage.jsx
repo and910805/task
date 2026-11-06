@@ -120,7 +120,7 @@ const CrmCatalogPage = () => {
     setError('');
     setMessage('');
     try {
-      const nextActive = !Boolean(item.is_active);
+      const nextActive = !item.is_active;
       await api.put(`crm/catalog-items/${item.id}`, { is_active: nextActive });
       setMessage(nextActive ? '已重新啟用品項' : '已停用品項');
       await loadItems({ showLoading: false });

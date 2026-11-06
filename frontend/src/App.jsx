@@ -3,10 +3,11 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from
 
 import { Toaster } from 'react-hot-toast';
 
-import { AuthProvider, useAuth } from './context/AuthContext.jsx';
-import { BrandingProvider } from './context/BrandingContext.jsx';
-import { RoleLabelProvider } from './context/RoleLabelContext.jsx';
-import { ThemeProvider } from './context/ThemeContext.jsx';
+import { useAuth } from './context/AuthContext.jsx';
+import { AuthProvider } from './context/AuthProvider.jsx';
+import { BrandingProvider } from './context/BrandingProvider.jsx';
+import { RoleLabelProvider } from './context/RoleLabelProvider.jsx';
+import { ThemeProvider } from './context/ThemeProvider.jsx';
 import PwaUpdatePrompt from './components/PwaUpdatePrompt.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import OperationsDashboardPage from './pages/OperationsDashboardPage.jsx';
