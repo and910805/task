@@ -4756,11 +4756,18 @@ def _stamp_document(kind, document_id):
 def stamp_preview(kind, document_id):
     document, customer, contact, builder = _stamp_document(kind, document_id)
     try:
-        page = int(request.args.get("page", "1"))
+        page_arg = request.args.get("page")
+        page = int(page_arg) if page_arg is not None else None
         layout = {}
         pdf = builder(document, customer, contact, stamp_layout=layout, hide_stamp=True)
-        image = render_page(pdf.getvalue(), page)
         saved = _saved_stamp(kind, document_id)
+        if page is None:
+            saved_page = saved.get("page") if saved else None
+            automatic_page = layout["automatic"].get("target_page")
+            page = (saved_page if type(saved_page) is int and 1 <= saved_page <= layout["pages"]
+                    else automatic_page if type(automatic_page) is int and 1 <= automatic_page <= layout["pages"]
+                    else 1)
+        image = render_page(pdf.getvalue(), page)
         warning = None
         if saved is not None:
             try:

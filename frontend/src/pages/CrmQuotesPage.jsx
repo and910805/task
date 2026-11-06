@@ -733,7 +733,7 @@ const CrmQuotesPage = () => {
     setDownloadingContractPdfId(contractId);
     setError('');
     try {
-      const response = await api.get(`crm/contracts/${contractId}/pdf`, { responseType: 'blob', timeout: 60000 });
+      const response = await api.get(`crm/contracts/${contractId}/pdf`, { responseType: 'blob', timeout: 60000, readRetries: 0 });
       const filenameFromHeader = getFilenameFromDisposition(response.headers?.['content-disposition']);
       const blobUrl = URL.createObjectURL(new Blob([response.data], { type: 'application/pdf' }));
       const link = document.createElement('a');
@@ -764,7 +764,7 @@ const CrmQuotesPage = () => {
     if (!quoteId) return;
     setDownloadingQuotePdfId(quoteId);
     try {
-      const response = await api.get(`crm/quotes/${quoteId}/pdf`, { responseType: 'blob', timeout: 60000 });
+      const response = await api.get(`crm/quotes/${quoteId}/pdf`, { responseType: 'blob', timeout: 60000, readRetries: 0 });
       const data = response.data;
       const filenameFromHeader = getFilenameFromDisposition(response.headers?.['content-disposition']);
       const blobUrl = URL.createObjectURL(new Blob([data], { type: 'application/pdf' }));
@@ -802,7 +802,7 @@ const CrmQuotesPage = () => {
     if (!invoiceId) return;
     setDownloadingInvoicePdfId(invoiceId);
     try {
-      const response = await api.get(`crm/invoices/${invoiceId}/pdf`, { responseType: 'blob', timeout: 60000 });
+      const response = await api.get(`crm/invoices/${invoiceId}/pdf`, { responseType: 'blob', timeout: 60000, readRetries: 0 });
       const data = response.data;
       const filenameFromHeader = getFilenameFromDisposition(response.headers?.['content-disposition']);
       const blobUrl = URL.createObjectURL(new Blob([data], { type: 'application/pdf' }));

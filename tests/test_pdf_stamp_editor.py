@@ -134,8 +134,17 @@ class StampEditorTest(WorkspaceTestCase):
                                          unit="set", quantity=1, unit_price=100, amount=100,
                                          sort_order=i) for i in range(16, 35)])
             db.session.commit()
-        first = self.preview()
+        from routes import crm
+        with patch.object(crm, "render_page", wraps=crm.render_page) as render:
+            first = self.preview()
+        self.assertEqual(render.call_count, 1)
         self.assertGreater(first["pages"], 1)
+        self.assertEqual(first["page"], first["automatic"]["target_page"])
+        self.assertEqual(render.call_args.args[1], first["page"])
+        explicit = self.client.get(self.base + "/stamp-preview", query_string={"page": 1},
+                                   headers=self.headers(self.owner))
+        self.assertEqual(explicit.status_code, 200)
+        self.assertEqual(explicit.get_json()["page"], 1)
         response = self.client.get(self.base + "/stamp-preview", query_string={"page": first["pages"]},
                                    headers=self.headers(self.owner))
         self.assertEqual(response.status_code, 200)
@@ -146,4 +155,5 @@ class StampEditorTest(WorkspaceTestCase):
                     "fingerprint": last["fingerprint"]}
         response = self.put(position)
         self.assertEqual(response.status_code, 200, response.get_json())
+        self.assertEqual(self.preview()["page"], position["page"])
         self.assertEqual(self.client.get(self.base + "/pdf", headers=self.headers(self.owner)).status_code, 200)
